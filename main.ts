@@ -1,23 +1,24 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const inDir = process.env.MAKEFUN_INPUT_DIR || "/input";
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
-const fileName = readdirSync(inDir)[0];
-const targetName = fileName.replace(/\.in$/, ".out");
+const inputName = readdirSync(inputDir)[0];
+const outputName = inputName.endsWith(".in")
+  ? inputName.slice(0, -3) + ".out"
+  : inputName;
 
-const source = readFileSync(join(inDir, fileName), "utf8");
+const text = readFileSync(join(inputDir, inputName), "utf8");
 
-const segments = source.split("\n");
-// A trailing LF yields an empty final segment; discard it.
-if (segments[segments.length - 1] === "") {
-  segments.pop();
+const rows = text.split("\n");
+if (rows[rows.length - 1] === "") {
+  rows.length -= 1;
 }
 
-const flipped = segments.map((segment) =>
-  Array.from(segment).reverse().join("")
-);
+let result = "";
+for (const row of rows) {
+  result += [...row].reverse().join("") + "\n";
+}
 
-const payload = flipped.reduce((acc, segment) => acc + segment + "\n", "");
-writeFileSync(join(outDir, targetName), payload);
+writeFileSync(join(outputDir, outputName), result);
