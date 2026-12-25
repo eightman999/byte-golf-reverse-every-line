@@ -3,6 +3,8 @@
 // line code point by code point using the spread operator and
 // Array.prototype.reverse. Join the lines back together with LF
 // endings and write the result to the output file.
+// Spreading a string iterates its code points, so a character past
+// U+FFFF stays whole instead of splitting into surrogate halves.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
