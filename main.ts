@@ -1,3 +1,8 @@
+// Approach: read the only input file as UTF-8 text and split it on LF.
+// Drop the empty piece a trailing LF leaves behind, then reverse each
+// line code point by code point using the spread operator and
+// Array.prototype.reverse. Join the lines back together with LF
+// endings and write the result to the output file.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
